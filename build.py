@@ -7,7 +7,7 @@ HERE = pathlib.Path(__file__).parent
 MENU = (HERE / "_menu.html").read_text(encoding="utf-8")
 FOOTER = (HERE / "_footer.html").read_text(encoding="utf-8")
 
-ASSET_VER = "92"   # bump when style.css or site.js change, to beat caches
+ASSET_VER = "93"   # bump when style.css or site.js change, to beat caches
 
 # The Tools & AI page: "live" shows it, "off" removes the page, its menu item
 # and its home section.
