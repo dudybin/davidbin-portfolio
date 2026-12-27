@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools &amp; AI | David Bin</title>
+<meta name="description" content="Unity tools and AI workflows built by David Bin, AI-First Senior Technical Artist.">
+<meta property="og:title" content="Tools &amp; AI | David Bin">
+<meta property="og:description" content="Unity tools and AI workflows built by David Bin, AI-First Senior Technical Artist.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=73">
+</head>
+<body>
+<header class="topbar">
+  <a class="mark" href="index.html">DB</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<div class="menu" id="menu" hidden>
+  <div class="menu__inner">
+    <button class="menu__close" id="menu-close" aria-label="Close menu">
+      <svg viewBox="0 0 31 31" aria-hidden="true">
+        <path d="M2 2 L29 29 M29 2 L2 29" stroke="currentColor" stroke-width="1.6" fill="none"/>
+      </svg>
+    </button>
+    <nav aria-label="Main">
+      <ul class="menu__list">
+        <li><a href="index.html" data-page="home">HOME</a></li>
+        <li><a href="tools-ai.html" data-page="tools-ai">TOOLS &amp; AI</a></li>
+        <li><a href="post-production.html" data-page="post-production">POST-PRODUCTION</a></li>
+        <li><a href="unity.html" data-page="unity">UNITY</a></li>
+        <li><a href="unreal-for-vp.html" data-page="unreal-for-vp">UNREAL FOR VP</a></li>
+        <li><a href="https://davidbin-private.pages.dev" data-page="mobile-games">MOBILE GAMES</a></li>
+        <li><a href="about.html" data-page="about">ABOUT</a></li>
+        <li><a href="contact.html" data-page="contact">CONTACT</a></li>
+      </ul>
+    </nav>
+    <ul class="menu__social">
+      <li><a href="https://www.linkedin.com/in/david-bin-7bb2103/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.4 9h5.16v12.5H2.4zM9.6 9h4.95v1.71h.07c.69-1.24 2.37-2.55 4.88-2.55 5.22 0 6.18 3.3 6.18 7.6v7.74h-5.16v-6.86c0-1.64-.03-3.74-2.34-3.74-2.35 0-2.71 1.78-2.71 3.62v6.98H9.6z"/></svg></a></li>
+      <li><a href="https://vimeo.com/user6250012" target="_blank" rel="noopener" aria-label="Vimeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.98 6.72c-.11 2.34-1.75 5.55-4.92 9.62C15.78 20.6 13 22.74 10.73 22.74c-1.4 0-2.59-1.3-3.56-3.9L5.23 11.7c-.72-2.6-1.5-3.9-2.33-3.9-.18 0-.81.38-1.9 1.14L0 7.47c1.18-1.04 2.35-2.08 3.5-3.12C5.08 2.97 6.26 2.26 7.05 2.19c1.86-.18 3.01 1.1 3.44 3.83.47 2.95.79 4.78.97 5.5.54 2.46 1.14 3.69 1.79 3.69.5 0 1.26-.8 2.27-2.4 1.01-1.6 1.55-2.81 1.62-3.64.14-1.36-.4-2.04-1.62-2.04-.57 0-1.17.13-1.78.4 1.18-3.88 3.45-5.77 6.79-5.66 2.48.07 3.65 1.68 3.51 4.84z"/></svg></a></li>
+      <li><a href="https://www.pinterest.com/dudybin/_saved/" target="_blank" rel="noopener" aria-label="Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.08 3.16 9.42 7.62 11.17-.1-.95-.2-2.4.04-3.44.22-.93 1.4-5.95 1.4-5.95s-.36-.72-.36-1.78c0-1.67.97-2.92 2.17-2.92 1.02 0 1.52.77 1.52 1.69 0 1.03-.66 2.57-1 4-.28 1.2.6 2.18 1.78 2.18 2.14 0 3.78-2.26 3.78-5.51 0-2.88-2.07-4.9-5.03-4.9-3.43 0-5.44 2.57-5.44 5.22 0 1.03.4 2.14.9 2.74.1.12.11.22.08.34l-.33 1.36c-.05.22-.17.27-.4.16-1.5-.7-2.44-2.89-2.44-4.65 0-3.78 2.75-7.26 7.92-7.26 4.16 0 7.4 2.96 7.4 6.93 0 4.13-2.61 7.46-6.22 7.46-1.22 0-2.36-.63-2.75-1.38l-.75 2.85c-.27 1.04-1 2.35-1.49 3.15 1.12.35 2.3.53 3.53.53 6.63 0 12-5.37 12-12S18.63 0 12 0z"/></svg></a></li>
+    </ul>
+  </div>
+</div>
+
+<main class="page">
+  <div class="page__wash" style="--bg:url('assets/pages/pages-bg.jpg');--bg-m:url('assets/m/pages-bg.jpg')"></div>
+  <div class="page__body">
+    <h1 class="page__title">TOOLS &amp; AI</h1>
+    <p class="tools__lead">Built at Playtika.</p>
+    <ul class="tools">
+      <li class="tool tool--graph">
+        <div class="tool__text">
+        <h2 class="tool__name" id="content-tool">Content tool</h2>
+        <dl class="tool__parts">
+        <dt>Problem</dt>
+        <dd>Promotional copy was written by hand from a short brief. Each text then went to the content manager, who checked it against legal and game rules, so the team waited through rounds of small corrections.</dd>
+        <dt>What I built</dt>
+        <dd>A multi-user web tool that uses the GPT API to generate promotional copy and narrative variations for the monetization team, following rules set by the content manager.</dd>
+        <dt>What changed</dt>
+        <dd>The team gets several first drafts within seconds, already written to the content manager’s rules. There are fewer corrections and less waiting, and the tool is used in production. The content manager still reviews every text before it goes live.</dd>
+        </dl>
+        </div>
+        <div class="graph">
+          <div class="graph__bar">
+            <h3 class="graph__title" id="content-tool-graph">Under the hood</h3>
+            <p class="graph__hint">Drag the nodes</p>
+            <button class="graph__reset" type="button">Reset</button>
+          </div>
+          <div class="graph__panel">
+            <svg class="graph__wires" aria-hidden="true" focusable="false"></svg>
+            <ol class="graph__nodes" role="list" aria-labelledby="content-tool content-tool-graph">
+            <li class="node">
+              <div class="node__card"><strong class="node__head">Brief</strong> <span class="node__text">Pick offer type, theme and prize</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Brief" aria-expanded="false" aria-controls="content-tool-1" aria-describedby="content-tool-1"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="content-tool-1">The user picks one or more offer types. The form then shows only the fields that matter, such as theme, prize or tone.</p>
+            </li>
+            <li class="node">
+              <div class="node__card"><strong class="node__head">Rules</strong> <span class="node__text">The tool adds the content manager’s rules and a reference example</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Rules" aria-expanded="false" aria-controls="content-tool-2" aria-describedby="content-tool-2"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="content-tool-2">Each offer type has its own rules for length, structure and wording. The tool adds them with a reference example, so nobody has to write a prompt.</p>
+            </li>
+            <li class="node node--ai">
+              <div class="node__card"><strong class="node__head">GPT API</strong> <span class="node__text">Writes the copy</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about GPT API" aria-expanded="false" aria-controls="content-tool-3" aria-describedby="content-tool-3"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="content-tool-3">Each offer type gets its own request, and most run at the same time. Names already suggested are sent along, so new ideas don’t repeat them.</p>
+            </li>
+            <li class="node">
+              <div class="node__card"><strong class="node__head">Variations</strong> <span class="node__text">Headline, subline, button and notification text</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Variations" aria-expanded="false" aria-controls="content-tool-4" aria-describedby="content-tool-4"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="content-tool-4">Usually several versions per offer type, with the headline, button and notification text together. The content manager reviews them before they go live.</p>
+            </li>
+            <li class="node">
+              <div class="node__card"><strong class="node__head">Copy</strong> <span class="node__text">One click to use it</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Copy" aria-expanded="false" aria-controls="content-tool-5" aria-describedby="content-tool-5"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="content-tool-5">One click copies a full version, ready to paste. Earlier results stay on the page during the session.</p>
+            </li>
+            </ol>
+          </div>
+        </div>
+      </li>
+      <li class="tool tool--graph">
+        <div class="tool__text">
+        <h2 class="tool__name" id="animation-library">Animation library</h2>
+        <dl class="tool__parts">
+        <dt>Problem</dt>
+        <dd>Nobody could easily answer “do we already have an animation for that?” Animations were buried in the Unity project, so designers and product managers had to ask a developer or an animator, and sometimes the same thing was built twice.</dd>
+        <dt>What I built</dt>
+        <dd>A Unity tool that finds the game’s animations and particle effects, groups duplicates, and publishes them as a web library with GIF previews. Built with Cursor.</dd>
+        <dt>What changed</dt>
+        <dd>Anyone on the team can search, filter and watch the animations in a browser, without opening Unity.</dd>
+        </dl>
+        </div>
+        <div class="graph">
+          <div class="graph__bar">
+            <h3 class="graph__title" id="animation-library-graph">Under the hood</h3>
+            <p class="graph__hint">Drag the nodes</p>
+            <button class="graph__reset" type="button">Reset</button>
+          </div>
+          <div class="graph__panel">
+            <svg class="graph__wires" aria-hidden="true" focusable="false"></svg>
+            <ol class="graph__nodes" role="list" aria-labelledby="animation-library animation-library-graph">
+            <li class="node">
+              <div class="node__card"><strong class="node__head">Scan</strong> <span class="node__text">Finds animations and effects</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Scan" aria-expanded="false" aria-controls="animation-library-1" aria-describedby="animation-library-1"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="animation-library-1">One click in Unity finds the animation clips in the project. Particle effects are scanned by folder.</p>
+            </li>
+            <li class="node">
+              <div class="node__card"><strong class="node__head">Group</strong> <span class="node__text">Puts duplicates together</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Group" aria-expanded="false" aria-controls="animation-library-2" aria-describedby="animation-library-2"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="animation-library-2">Duplicates and near-duplicates are grouped, so each animation is described only once.</p>
+            </li>
+            <li class="node">
+              <div class="node__card"><strong class="node__head">Tag</strong> <span class="node__text">Adds category and purpose</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Tag" aria-expanded="false" aria-controls="animation-library-3" aria-describedby="animation-library-3"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="animation-library-3">The tool suggests a category from the name. An animator confirms it and adds details, such as what the animation is for.</p>
+            </li>
+            <li class="node">
+              <div class="node__card"><strong class="node__head">Capture</strong> <span class="node__text">Records a GIF preview</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Capture" aria-expanded="false" aria-controls="animation-library-4" aria-describedby="animation-library-4"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="animation-library-4">The tool plays each prefab and records a GIF. It can also capture how it looks while the game is running.</p>
+            </li>
+            <li class="node">
+              <div class="node__card"><strong class="node__head">Library</strong> <span class="node__text">Published as a web page</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Library" aria-expanded="false" aria-controls="animation-library-5" aria-describedby="animation-library-5"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="animation-library-5">A web page with categories, search and filters. Each card shows the animation playing.</p>
+            </li>
+            </ol>
+          </div>
+        </div>
+      </li>
+      <li class="tool tool--graph">
+        <div class="tool__text">
+        <h2 class="tool__name" id="validator">Validator</h2>
+        <dl class="tool__parts">
+        <dt>Problem</dt>
+        <dd>Animators often built their work with pieces from unfinished versions of the game. When it was time to add it to the main version, those pieces were missing, so the integrators had to do the work again. Broken animations and unclear file names made it even slower.</dd>
+        <dt>What I built</dt>
+        <dd>A Unity tool with three functions: it finds broken animations, renames files in bulk, and packs the pieces a scene borrowed into its own folder, so it’s ready to hand over.</dd>
+        <dt>What changed</dt>
+        <dd>Animators hand over complete scenes, and integrators can add them to the main version without rebuilding them.</dd>
+        </dl>
+        </div>
+        <div class="graph">
+          <div class="graph__bar">
+            <h3 class="graph__title" id="validator-graph">Under the hood</h3>
+            <p class="graph__hint">Drag the nodes</p>
+            <button class="graph__reset" type="button">Reset</button>
+          </div>
+          <div class="graph__panel">
+            <svg class="graph__wires" aria-hidden="true" focusable="false"></svg>
+            <ol class="graph__nodes" role="list" aria-labelledby="validator validator-graph">
+            <li class="node" data-step="Start" data-next="Check|Rename|Pack" data-col="0" data-row="1">
+              <div class="node__card"><strong class="node__head">Start</strong> <span class="node__text">Pick what to work on</span> <span class="node__leads">Leads to: Check, Rename, Pack</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Start" aria-expanded="false" aria-controls="validator-1" aria-describedby="validator-1"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="validator-1">Pick a scene, a folder or a single file.</p>
+            </li>
+            <li class="branch">
+            <ol class="branch__nodes" role="list" aria-label="Option 1 of 3: Check, then Report">
+            <li class="node" data-step="Check" data-next="Report" data-col="1" data-row="0">
+              <div class="node__card"><strong class="node__head">Check</strong> <span class="node__text">Finds broken animations</span> <span class="node__leads">Leads to: Report</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Check" aria-expanded="false" aria-controls="validator-2" aria-describedby="validator-2"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="validator-2">Looks for broken clips, missing references and animations that point to objects that no longer exist.</p>
+            </li>
+            <li class="node" data-step="Report" data-next="" data-col="2" data-row="0">
+              <div class="node__card"><strong class="node__head">Report</strong> <span class="node__text">Lists every problem</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Report" aria-expanded="false" aria-controls="validator-3" aria-describedby="validator-3"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="validator-3">Problems are listed by severity. Clicking one highlights the object in Unity.</p>
+            </li>
+            </ol>
+            </li>
+            <li class="branch">
+            <ol class="branch__nodes" role="list" aria-label="Option 2 of 3: Rename, then Preview">
+            <li class="node" data-step="Rename" data-next="Preview" data-col="1" data-row="1">
+              <div class="node__card"><strong class="node__head">Rename</strong> <span class="node__text">Renames files in bulk</span> <span class="node__leads">Leads to: Preview</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Rename" aria-expanded="false" aria-controls="validator-4" aria-describedby="validator-4"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="validator-4">Adds a prefix or suffix, such as a ticket number, to one file or a whole folder. Links keep working.</p>
+            </li>
+            <li class="node" data-step="Preview" data-next="" data-col="2" data-row="1.5">
+              <div class="node__card"><strong class="node__head">Preview</strong> <span class="node__text">Review before changing</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Preview" aria-expanded="false" aria-controls="validator-5" aria-describedby="validator-5"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="validator-5">Shows the full list before anything changes. Each change is recorded and can be undone.</p>
+            </li>
+            </ol>
+            </li>
+            <li class="branch">
+            <ol class="branch__nodes" role="list" aria-label="Option 3 of 3: Pack, then Preview">
+            <li class="node" data-step="Pack" data-next="Preview" data-col="1" data-row="2">
+              <div class="node__card"><strong class="node__head">Pack</strong> <span class="node__text">Collects borrowed pieces</span> <span class="node__leads">Leads to: Preview</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Pack" aria-expanded="false" aria-controls="validator-6" aria-describedby="validator-6"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="validator-6">Copies the pieces a scene borrowed from elsewhere into its own folder and links the scene to the copies. Shared files stay where they are, and the scene’s settings stay the same.</p>
+            </li>
+            <li class="node node--again">
+              <div class="node__card"><strong class="node__head">Preview</strong> <span class="node__text">Review before changing</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Preview" aria-expanded="false" aria-controls="validator-7" aria-describedby="validator-7"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="validator-7">Shows the full list before anything changes. Each change is recorded and can be undone.</p>
+            </li>
+            </ol>
+            </li>
+            </ol>
+          </div>
+        </div>
+      </li>
+      <li class="tool tool--graph">
+        <div class="tool__text">
+        <h2 class="tool__name" id="image-to-3d-workflow">Image-to-3D workflow</h2>
+        <dl class="tool__parts">
+        <dt>Problem</dt>
+        <dd>Building a 3D model from scratch took a modeler a lot of time, first for the shape and then for the textures.</dd>
+        <dt>What I did</dt>
+        <dd>Set up a proof of concept in ComfyUI: an open-weight AI model turns an image into a textured 3D model. A 3D artist then rebuilds it as a lighter model in Blender and moves the textures onto it, so it can run on mobile.</dd>
+        <dt>What changed</dt>
+        <dd>In our tests, the whole process was much shorter, even with the 3D artist’s work included.</dd>
+        </dl>
+        </div>
+        <div class="graph">
+          <div class="graph__bar">
+            <h3 class="graph__title" id="image-to-3d-workflow-graph">Under the hood</h3>
+            <p class="graph__hint">Drag the nodes</p>
+            <button class="graph__reset" type="button">Reset</button>
+          </div>
+          <div class="graph__panel">
+            <svg class="graph__wires" aria-hidden="true" focusable="false"></svg>
+            <ol class="graph__nodes" role="list" aria-labelledby="image-to-3d-workflow image-to-3d-workflow-graph">
+            <li class="node">
+              <div class="node__card"><strong class="node__head">Image</strong> <span class="node__text">One picture to start</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Image" aria-expanded="false" aria-controls="image-to-3d-workflow-1" aria-describedby="image-to-3d-workflow-1"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="image-to-3d-workflow-1">One picture of the character or object is enough to start.</p>
+            </li>
+            <li class="node">
+              <div class="node__card"><strong class="node__head">Prepare</strong> <span class="node__text">Clean up the picture</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Prepare" aria-expanded="false" aria-controls="image-to-3d-workflow-2" aria-describedby="image-to-3d-workflow-2"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="image-to-3d-workflow-2">The subject is separated from its background, placed on a plain one, and the lighting is evened out.</p>
+            </li>
+            <li class="node node--ai">
+              <div class="node__card"><strong class="node__head">Hunyuan3D</strong> <span class="node__text">Creates the 3D model</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Hunyuan3D" aria-expanded="false" aria-controls="image-to-3d-workflow-3" aria-describedby="image-to-3d-workflow-3"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="image-to-3d-workflow-3">An open-weight AI model, running in ComfyUI, creates the 3D shape and its textures.</p>
+            </li>
+            <li class="node">
+              <div class="node__card"><strong class="node__head">Clean</strong> <span class="node__text">Simplify and export</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Clean" aria-expanded="false" aria-controls="image-to-3d-workflow-4" aria-describedby="image-to-3d-workflow-4"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="image-to-3d-workflow-4">The model is cleaned, its polygon count is reduced, and it is exported as a GLB file.</p>
+            </li>
+            <li class="node">
+              <div class="node__card"><strong class="node__head">Blender</strong> <span class="node__text">Rebuilt by a 3D artist</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Blender" aria-expanded="false" aria-controls="image-to-3d-workflow-5" aria-describedby="image-to-3d-workflow-5"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="image-to-3d-workflow-5">A 3D artist rebuilds the shape with fewer, cleaner polygons and projects the textures onto it.</p>
+            </li>
+            <li class="node">
+              <div class="node__card"><strong class="node__head">Asset</strong> <span class="node__text">Prepared for mobile</span><i class="node__pin" aria-hidden="true"></i></div>
+              <button class="node__info" type="button" aria-label="More about Asset" aria-expanded="false" aria-controls="image-to-3d-workflow-6" aria-describedby="image-to-3d-workflow-6"><span aria-hidden="true">i</span></button>
+              <p class="node__tip" id="image-to-3d-workflow-6">A lighter model, prepared for mobile.</p>
+            </li>
+            </ol>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <a class="back back--gallery" href="index.html">Back</a>
+  </div>
+</main>
+<script src="graph.js?v=73" defer></script>
+<footer>
+  <div class="foot-grid">
+    <div>
+      <p>Do not hesitate to contact me to discuss a possible project or learn more about my work.</p>
+    </div>
+    <div>
+      <h2>CONTACT</h2>
+      <p><a href="mailto:Dudybin@gmail.com">Dudybin@gmail.com</a></p>
+      <p>+972 54-4285544</p>
+    </div>
+    <div>
+      <h2>SOCIAL</h2>
+      <ul class="social">
+        <li><a href="https://www.linkedin.com/in/david-bin-7bb2103/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.4 9h5.16v12.5H2.4zM9.6 9h4.95v1.71h.07c.69-1.24 2.37-2.55 4.88-2.55 5.22 0 6.18 3.3 6.18 7.6v7.74h-5.16v-6.86c0-1.64-.03-3.74-2.34-3.74-2.35 0-2.71 1.78-2.71 3.62v6.98H9.6z"/></svg></a></li>
+        <li><a href="https://vimeo.com/user6250012" target="_blank" rel="noopener" aria-label="Vimeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.98 6.72c-.11 2.34-1.75 5.55-4.92 9.62C15.78 20.6 13 22.74 10.73 22.74c-1.4 0-2.59-1.3-3.56-3.9L5.23 11.7c-.72-2.6-1.5-3.9-2.33-3.9-.18 0-.81.38-1.9 1.14L0 7.47c1.18-1.04 2.35-2.08 3.5-3.12C5.08 2.97 6.26 2.26 7.05 2.19c1.86-.18 3.01 1.1 3.44 3.83.47 2.95.79 4.78.97 5.5.54 2.46 1.14 3.69 1.79 3.69.5 0 1.26-.8 2.27-2.4 1.01-1.6 1.55-2.81 1.62-3.64.14-1.36-.4-2.04-1.62-2.04-.57 0-1.17.13-1.78.4 1.18-3.88 3.45-5.77 6.79-5.66 2.48.07 3.65 1.68 3.51 4.84z"/></svg></a></li>
+        <li><a href="https://www.pinterest.com/dudybin/_saved/" target="_blank" rel="noopener" aria-label="Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.08 3.16 9.42 7.62 11.17-.1-.95-.2-2.4.04-3.44.22-.93 1.4-5.95 1.4-5.95s-.36-.72-.36-1.78c0-1.67.97-2.92 2.17-2.92 1.02 0 1.52.77 1.52 1.69 0 1.03-.66 2.57-1 4-.28 1.2.6 2.18 1.78 2.18 2.14 0 3.78-2.26 3.78-5.51 0-2.88-2.07-4.9-5.03-4.9-3.43 0-5.44 2.57-5.44 5.22 0 1.03.4 2.14.9 2.74.1.12.11.22.08.34l-.33 1.36c-.05.22-.17.27-.4.16-1.5-.7-2.44-2.89-2.44-4.65 0-3.78 2.75-7.26 7.92-7.26 4.16 0 7.4 2.96 7.4 6.93 0 4.13-2.61 7.46-6.22 7.46-1.22 0-2.36-.63-2.75-1.38l-.75 2.85c-.27 1.04-1 2.35-1.49 3.15 1.12.35 2.3.53 3.53.53 6.63 0 12-5.37 12-12S18.63 0 12 0z"/></svg></a></li>
+        <li><a href="https://www.youtube.com/channel/UCYTnaX47JlpFX5cW_PVE4cQ" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.8zM9.6 15.6V8.4l6.24 3.6z"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copyright">© 2026 David Bin</p>
+</footer>
+
+<script src="site.js?v=73"></script>
+</body>
+</html>

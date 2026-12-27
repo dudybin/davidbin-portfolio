@@ -119,16 +119,16 @@ a{color:inherit;text-decoration:none}
   display:flex;
   align-items:center;
   height:50px;
-  padding:0 32px;
+  padding:0 18px;
   font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
   font-size:15px;
   font-weight:300;
   letter-spacing:normal;
-  color:#444;
+  color:#d2d2d2;
   white-space:nowrap;
   transition:color .2s ease,background .2s ease;
 }
-.menu__list a:hover,.menu__list a:focus-visible{color:#ddd}
+.menu__list a:hover,.menu__list a:focus-visible{color:#fff}
 .menu__list a[aria-current="page"]{background:#ede9e1;color:#444}
 
 .menu__social{
@@ -165,6 +165,10 @@ a{color:inherit;text-decoration:none}
   border-radius:50%;
   transition:background .25s ease,transform .25s ease;
 }
+/* keeps the white dots and menu lines visible on bright pictures */
+.dots a,.burger span{box-shadow:0 0 5px rgba(0,0,0,.55)}
+/* the reel's clouds are nearly white: darken the empty dots there */
+.dots:has(a[href="#reel"].active) a:not(.active):not(:hover){background:rgba(0,0,0,.5);border-color:#fff}
 .dots a.active,.dots a:hover{background:#fff;transform:scale(1.25)}
 
 @media (max-width:760px){.dots{display:none}}
@@ -230,8 +234,332 @@ a{color:inherit;text-decoration:none}
   transition:background .22s ease,color .22s ease,border-color .22s ease;
 }
 .btn:hover,.btn:focus-visible{background:#fff;color:#141414;border-color:#fff}
-.panel--light .btn{border-color:#000;color:var(--ink)}
-.panel--light .btn:hover,.panel--light .btn:focus-visible{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ---------- home: intro, tools, button rows ---------- */
+
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btns .btn{width:auto;min-width:120px;padding:0 18px}
+.btn--solid{background:#fff;color:#141414}
+.btn--solid:hover,.btn--solid:focus-visible{background:transparent;color:#fff}
+
+/* home pictures: one shared shade. Nearly black at the left, holds behind the
+   text (hence the px minimums), then eases out so the picture is clear. */
+.panel--pic{--t:#f2f2f2;--s:#f2f2f2}
+.panel--pic .panel__bg::after{
+  background:linear-gradient(90deg,
+    rgba(0,0,0,.95),
+    rgba(0,0,0,.91) max(9%,140px),
+    rgba(0,0,0,.8) max(20%,320px),
+    rgba(0,0,0,.6) max(31%,500px),
+    rgba(0,0,0,.35) max(42%,640px),
+    rgba(0,0,0,.14) max(53%,780px),
+    rgba(0,0,0,.03) max(64%,900px),
+    rgba(0,0,0,0) max(72%,960px));
+}
+/* a little larger and moved right, so the tower clears the shade */
+@media (min-width:901px){
+  #reel .panel__bg{background-size:max(120%,1500px) auto;background-position:0 45%}
+}
+/* the Unity picture is dark already */
+.panel--soft .panel__bg::after{background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.1) 60%)}
+/* phones: no gradient. The pictures keep the old site's brightness, edge to edge, and the
+   text carries one light drop shadow instead. */
+@media (max-width:900px){
+  .panel--pic .panel__bg::after{background:rgba(0,0,0,.15)}
+  .panel--pic .kicker,.panel--pic .sub,.panel--pic .btn:not(:hover):not(:focus-visible){
+    text-shadow:0 1px 2px rgba(0,0,0,.75);
+  }
+  .panel--pic .btn:not(:hover):not(:focus-visible){
+    box-shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+
+.intro{height:620px;background:#000;color:#fff}
+.intro__wash{
+  position:absolute;inset:0;
+  background-image:var(--bg);
+  background-size:cover;
+  background-position:center;
+  opacity:.14;
+}
+.intro__copy{
+  position:absolute;z-index:1;
+  top:50%;left:var(--gutter);right:var(--gutter);
+  transform:translateY(-50%);
+}
+.intro__name{
+  font-family:Poppins,"Helvetica Neue",Arial,sans-serif;
+  font-weight:700;
+  text-transform:uppercase;
+  font-size:72px;
+  letter-spacing:.05em;
+  line-height:80px;
+  margin:0 0 18px;
+}
+.intro__title{font-size:26px;line-height:34px;margin:0 0 14px}
+.intro__title span{opacity:.45;margin:0 6px}
+.intro__tag{font-size:22px;font-weight:300;line-height:30px;margin:0 0 36px;color:#e6e6e6}
+
+/* virtual production frame on the right of the opening */
+.intro__frame{position:absolute;z-index:1;top:0;right:0;bottom:0;width:56%;display:block}
+.intro__frame img{width:100%;height:100%;object-fit:cover;object-position:35% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.intro__frame::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 80%,rgba(0,0,0,.45));
+}
+.intro .intro__copy{right:58%}
+.intro .intro__name{font-size:clamp(50px,5vw,72px);line-height:1.1}
+.intro .intro__title span{display:block;height:0;overflow:hidden;margin:0}
+
+/* opening with the 3D scene: a compact strip, then the scene at full width.
+   Strip + bar + scene fill one screen; the 62.5vw cap keeps the scene wide
+   (its desktop layout) on tall narrow windows. */
+.intro--scene{height:auto;--strip-h:148px}
+.intro--scene .intro__copy{
+  position:relative;top:auto;left:auto;right:auto;transform:none;
+  height:var(--strip-h);box-sizing:border-box;padding:0 var(--gutter) 22px;
+  display:grid;grid-template-columns:1fr auto;align-content:end;column-gap:40px;
+}
+.intro--scene .intro__wash{bottom:auto;height:var(--strip-h)}
+.intro--scene .intro__name{font-size:48px;line-height:52px;margin:0 0 6px;grid-column:1}
+.intro--scene .intro__title{font-size:20px;line-height:28px;margin:0;grid-column:1}
+.intro--scene .intro__title span{display:inline;height:auto;margin:0 6px}
+.intro--scene .intro__tag{font-size:18px;line-height:26px;margin:2px 0 0;grid-column:1}
+.intro--scene .btns{grid-column:2;grid-row:1/4;align-self:end;flex-wrap:nowrap}
+@media (min-width:901px) and (max-width:1099px){   /* the tagline takes two even lines beside the buttons */
+  .intro--scene{--strip-h:176px}
+  .intro--scene .intro__tag{text-wrap:balance}
+}
+.scene{
+  position:relative;overflow:hidden;background:#06090c;
+  height:min(62.5vw,max(440px,calc(100vh - var(--nav-h) - var(--strip-h) - var(--keys-h))));
+  height:min(62.5vw,max(440px,calc(100svh - var(--nav-h) - var(--strip-h) - var(--keys-h))));
+}
+.scene iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.scene picture{position:absolute;inset:0;pointer-events:none;transition:opacity .6s ease}
+.scene picture img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.scene.live picture{opacity:0}
+.scene__more{display:none}
+/* the scene's three buttons: a centred row under it, part of the same screen */
+.intro--scene{--keys-h:64px}
+.scene__keys{
+  display:flex;justify-content:center;align-items:center;gap:8px;
+  position:relative;flex:none;box-sizing:border-box;height:64px;padding:0 16px;
+  background:#06090c;visibility:hidden;
+}
+.scene__keys.ready{visibility:visible}
+.scene__keys button{
+  width:128px;height:40px;padding:0;border:1px solid rgba(165,200,212,.35);border-radius:6px;
+  background:rgba(16,24,29,.88);color:#e9f4f7;font:500 15px Roboto,Arial,sans-serif;cursor:pointer;
+}
+.scene__keys button:hover{background:#1b333d}
+.scene__keys button:active{background:#22414c}
+.scene__keys button:focus-visible{outline:2px solid #7fdcf0;outline-offset:2px}
+@media (pointer:coarse){.scene__keys button{height:44px}}
+/* under this shape the full scene switches to its phone layout, with its own buttons */
+@media (max-aspect-ratio:17/20){.scenepage .scene__keys{display:none}}
+
+/* the full scene's own page */
+.scenepage{display:flex;flex-direction:column;height:100vh;height:100svh;overflow:hidden;background:#06090c}
+.scenepage header{flex:none;background:#000;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.scenepage header a{display:inline-flex;align-items:center;gap:8px;height:48px;padding-right:16px;font-size:16px;font-weight:700;color:#fff}
+.scenepage header a:hover{text-decoration:underline}
+.scenepage__h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.scenepage iframe{flex:1;min-height:0;width:100%;border:0;display:block}
+
+/* the right padding keeps the text clear of the section dots */
+.toolset{height:auto;padding:96px calc(var(--gutter) + 64px) 96px var(--gutter);background:#000;color:#f2f2f2}
+.toolset__list{
+  list-style:none;margin:44px 0 48px;padding:0;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;
+}
+.toolset__list li{border-top:1px solid rgba(255,255,255,.35);padding-top:22px}
+.toolset__list h3{font-size:24px;font-weight:700;line-height:32px;margin:0 0 10px}
+.toolset__list p{font-size:18px;font-weight:300;line-height:28px;margin:0;color:#d2d2d2}
+.toolset__rows{display:none}   /* phones only, instead of the cards */
+
+/* ---------- tools & ai page ---------- */
+
+.tools__lead{margin:18px 0 0;font-size:18px;font-weight:300;line-height:28px;color:#e6e6e6}
+.tools{
+  list-style:none;margin:48px 0 0;padding:0;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:64px;
+}
+.tool{border-top:1px solid rgba(255,255,255,.35);padding-top:22px}
+.tool__name{scroll-margin-top:34px;margin:0 0 16px;font-size:28px;font-weight:300;line-height:35px;color:#fff}
+.tool__parts{margin:0}
+.tool__parts dt{font-size:15px;font-weight:700;line-height:21px;color:#fff;margin:0 0 4px}
+.tool__parts dd{font-size:18px;font-weight:300;line-height:28px;color:#e6e6e6;margin:0 0 18px;max-width:52ch}
+
+/* each tool is a full row: text on the left, steps on the right. Without a flow,
+   the name stays left and the text starts where the steps would. */
+.tool--plain .tool__text{
+  display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:56px;
+}
+.tool--flow{
+  display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:56px;
+  align-items:center;
+}
+.flow{list-style:none;margin:0;padding:0;display:flex;gap:36px}
+.flow__step{
+  position:relative;flex:1 1 0;min-width:0;
+  padding:20px 14px 22px;
+  border:1px solid rgba(255,255,255,.5);
+  background:rgba(0,0,0,.45);
+}
+.flow__step strong{display:block;margin:0 0 8px;font-size:19px;font-weight:700;line-height:26px;color:#fff}
+.flow__step span{display:block;font-size:16px;font-weight:300;line-height:23px;color:#e6e6e6;text-wrap:balance}
+.flow__step--ai{border-color:#ff2184;background:rgba(255,33,132,.2)}
+/* arrow in the gap before each step: a line and a head */
+.flow__step + .flow__step::before{
+  content:"";position:absolute;top:50%;left:-31px;
+  width:24px;height:1px;background:#fff;
+}
+.flow__step + .flow__step::after{
+  content:"";position:absolute;top:50%;left:-15px;
+  width:7px;height:7px;margin-top:-4px;
+  border:solid #fff;border-width:1px 1px 0 0;
+  transform:rotate(45deg);
+}
+
+/* a tool shown as a node graph: text in columns, the panel under it.
+   The base below is the plain list for no JS; graph.js adds .graph--live for the
+   movable version, or .graph--stack for phones and touch. */
+.tool--graph .tool__parts{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:56px}
+.graph{margin:14px 0 0}
+.graph__title{margin:0 0 14px;font-size:22px;font-weight:700;line-height:30px;color:#fff}
+.graph__hint,.graph__reset,.node__info,.node__pin,.graph__wires{display:none}
+.graph__nodes{list-style:none;margin:0;padding:0;max-width:640px}
+.node{position:relative;padding:20px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.45)}
+.node--ai{border-color:#ff2184;background:rgba(255,33,132,.2)}
+.node + .node{margin-top:36px}
+.node + .node::before{content:"";position:absolute;top:-31px;left:50%;width:1px;height:24px;background:#fff}
+.node + .node::after{
+  content:"";position:absolute;top:-15px;left:50%;
+  width:7px;height:7px;margin-left:-3.5px;
+  border:solid #fff;border-width:1px 1px 0 0;transform:rotate(135deg);
+}
+.node__head{display:block;margin:0 0 6px;font-size:19px;font-weight:700;line-height:26px;color:#fff}
+.node__text{display:block;font-size:16px;font-weight:300;line-height:23px;color:#e6e6e6;text-wrap:balance}
+.node__tip{margin:12px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.3);font-size:16px;font-weight:300;line-height:24px;color:#fff}
+.node__tip[hidden]{display:none}
+/* branching graphs: in the list, one group per branch */
+.branch{margin:28px 0 0;padding:0 0 0 20px;border-left:2px solid #1f6fc4}
+.branch__nodes{list-style:none;margin:0;padding:0}
+.node__leads{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.graph--js .node__info{
+  position:absolute;top:8px;right:8px;
+  display:flex;align-items:center;justify-content:center;
+  width:44px;height:44px;margin:0;padding:0;border:0;background:none;color:#fff;cursor:pointer;
+}
+.node__info span{
+  display:flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border:1px solid rgba(255,255,255,.75);border-radius:50%;
+  background:#0b0d11;font:italic 700 14px/1 Georgia,"Times New Roman",serif;
+}
+.node__info:hover span,.node--open .node__info span{background:#fff;color:#0b0d11;border-color:#fff}
+.node__info:focus-visible,.graph__reset:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+.graph--live .graph__bar{display:flex;align-items:center;gap:20px;margin:0 0 12px}
+.graph--live .graph__title{margin:0 auto 0 0}
+.graph--live .graph__hint,.graph--live .graph__reset{display:block}
+.graph__hint{margin:0;font-size:16px;font-weight:300;line-height:24px;color:#d2d2d2}
+.graph__reset{
+  height:34px;padding:0 18px;border:1px solid #fff;background:transparent;color:#fff;
+  font:700 14px/1 Roboto,"Helvetica Neue",Arial,sans-serif;cursor:pointer;
+}
+.graph__reset:hover{background:#fff;color:#141414}
+.graph--live .graph__panel{
+  position:relative;height:420px;overflow:hidden;
+}
+.graph--live .graph__panel,.graph--stack .graph__panel{
+  border:1px solid rgba(255,255,255,.28);
+  background-color:#0b0d11;
+  background-image:
+    linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),
+    linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+}
+.graph--live .graph__wires,.graph--stack .graph__wires{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.graph__wires path{fill:none;stroke:#d8dde3;stroke-width:2}
+.graph--live .graph__nodes{position:absolute;inset:0;max-width:none}
+.graph--live .node{position:absolute;margin:0;padding:0;border:0;background:none}
+.graph--live .node::before,.graph--live .node::after{display:none}
+.graph--live .branch{margin:0;padding:0;border:0}
+.graph--live .node--again{display:none}
+.graph--live .node--front{z-index:1}
+.graph--live .node--open{z-index:2}
+.graph--live .node__card{
+  position:relative;padding:0;
+  border:1px solid rgba(255,255,255,.4);border-radius:6px;background:#171a20;
+  cursor:grab;user-select:none;-webkit-user-select:none;
+}
+.graph--live .node--ai .node__card{border-color:#ff2184}
+.graph--dragging,.graph--dragging .node__card{cursor:grabbing}
+.graph--live .node__head{margin:0;padding:6px 14px;border-radius:5px 5px 0 0;background:#0b4c94;font-size:17px;line-height:24px}
+.graph--live .node--ai .node__head{background:#cf1467}
+.graph--live .node__text{padding:12px 18px 16px;font-size:15px;line-height:21px;min-height:70px}
+/* the pins: the element is the output, its ::before the input */
+.graph--live .node__pin{
+  position:absolute;top:50px;right:-6px;display:block;
+  width:11px;height:11px;border:2px solid #d8dde3;border-radius:50%;background:#0b0d11;
+}
+.graph--live .node:not(:first-child) .node__card::before,.graph--live .branch .node__card::before{
+  content:"";position:absolute;top:50px;left:-6px;
+  width:11px;height:11px;border:2px solid #d8dde3;border-radius:50%;background:#0b0d11;
+}
+.graph--live .node:last-child .node__pin{visibility:hidden}
+.graph--live .node__info{top:-34px;left:0;right:auto;width:32px;height:32px}
+.graph--live .node__tip{
+  position:absolute;z-index:3;width:300px;margin:0;padding:12px 14px;
+  border:1px solid rgba(255,255,255,.6);border-radius:6px;background:#0b0d11;
+  font-size:15px;line-height:22px;
+}
+.graph--live .node--ai .node__tip{border-color:#ff2184}
+
+/* phones and touch: the same nodes, stacked, with room around them to move. The
+   header is the drag handle; everything else scrolls the page. An open info text is
+   part of its node, so the page grows and graph.js redraws the wires. */
+.graph--stack .graph__bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:0 0 12px}
+.graph--stack .graph__title{margin:0 auto 0 0}
+.graph--stack .graph__hint,.graph--stack .graph__reset{display:block}
+.graph--stack .graph__reset{position:relative;height:31px;padding:0 10.5px;font-size:11px}
+.graph--stack .graph__reset::after{content:"";position:absolute;inset:-8px}   /* 45px to tap */
+.graph--stack .graph__panel{position:relative;padding:28px 12px}
+.graph--stack .graph__nodes{max-width:460px;margin:0 auto}
+.graph--stack .node{width:62%;margin-left:3%;padding:0;border-color:rgba(255,255,255,.4);border-radius:6px;background:#171a20}
+.graph--stack .node:nth-child(even){margin-left:35%}
+.graph--stack .node + .node{margin-top:48px}
+.graph--stack .node--ai{border-color:#ff2184}
+.graph--stack .node--front{z-index:1}
+.graph--stack .node--open{z-index:2}
+.graph--stack .node__head{
+  margin:0;padding:6px 40px 6px 11px;border-radius:5px 5px 0 0;background:#0b4c94;font-size:16px;line-height:24px;
+  cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+.graph--stack.graph--dragging .node__head{cursor:grabbing}
+.graph--stack .node--ai .node__head{background:#cf1467}
+.graph--stack .node__text{padding:8px 11px 13px;font-size:15px;line-height:1.4}
+.graph--stack .node__info{top:-4px;right:-3px}
+.graph--stack .node__tip{margin:0 11px;padding:9px 0 14px;font-size:15px;line-height:1.4}
+/* the dots: ::before is the input, the pin the output */
+.graph--stack .node::before,.graph--stack .node__pin{
+  content:"";position:absolute;left:calc(50% - 5.5px);display:block;
+  width:11px;height:11px;border:2px solid #d8dde3;border-radius:50%;background:#0b0d11;
+}
+.graph--stack .node::before{top:-6px}
+.graph--stack .node__pin{bottom:-6px}
+.graph--stack .node::after,.graph--stack .graph__nodes > .node:first-child::before,.graph--stack .node:last-child .node__pin{display:none}
+/* branches: one wire runs down the left from the first node, into each branch */
+.graph--stack .branch{margin:56px 0 0 34px;padding:0;border:0}
+.graph--stack .branch .node{width:calc((100% + 34px)*.62);margin-left:0}
+.graph--stack .branch .node:nth-child(even){margin-left:15%}
+.graph--stack .branch .node:first-child::before{left:34px}
+.graph--stack .node[data-col="0"]{margin-left:0}
+.graph--stack .node[data-col="0"] .node__pin{left:8px}
+@media (max-width:600px){
+  .graph--stack .graph__title{flex:1 0 100%}   /* hint and Reset go under it */
+}
 
 /* ---------- project pages ---------- */
 /* Measured off the original at 1440px: content column 940px centred, hero
@@ -731,6 +1059,8 @@ footer{
 
 
 @media (prefers-reduced-motion:reduce){
+  /* graph.js measures right after it changes a size, so no transition at all here */
+  .graph,.graph *,.graph *::before,.graph *::after{transition:none!important}
   html{scroll-behavior:auto}
   *{transition-duration:.01ms !important;animation-duration:.01ms !important}
 }
@@ -746,8 +1076,14 @@ footer{
    ========================================================================= */
 
 @media (max-width:1100px){
+  .foot-grid{grid-template-columns:4fr 4fr 2fr;gap:24px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:40px}
   .about{grid-template-columns:1fr;gap:32px}
+  .toolset__list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools{gap:48px}
+  .tool--plain .tool__text{display:block}
+  .tool--graph .tool__parts{column-gap:32px}
+  .tool--flow{grid-template-columns:1fr;gap:20px}
 }
 
 @media (max-width:900px){
@@ -812,6 +1148,76 @@ footer{
     font-size:4.7vw;
     min-height:0;
   }
+
+  /* home: intro and tools flow at their own height */
+  .btns{gap:3vw}
+  .btns .btn{min-width:31.25vw;padding:0 4vw}
+  .intro{height:auto;padding:14vw 6.25vw 0}
+  .intro__copy{position:relative;top:auto;left:auto;right:auto;transform:none}
+  .intro__name{font-size:11.5vw;line-height:13vw;margin:0 0 3.5vw}
+  .intro__title{font-size:5.3vw;line-height:7.4vw;margin:0 0 3.5vw}
+  .intro__title span{display:block;height:0;overflow:hidden;margin:0}
+  .intro__tag{font-size:5vw;line-height:7vw;margin:0 0 7.5vw}
+  .intro .intro__copy{right:auto}
+  .intro .intro__name{font-size:11.5vw;line-height:13vw}
+  .intro__frame{position:relative;width:auto;margin:10vw -6.25vw 0}
+  .intro__frame img{height:auto;-webkit-mask-image:none;mask-image:none}
+  .intro__frame::after{display:none}
+  /* scene opening, tablets and phones on their side: the strip, buttons under it */
+  .intro--scene{padding:0}
+  .intro--scene .intro__wash{height:100%}
+  .intro--scene .intro__copy{display:block;height:auto;padding:4px 6.25vw 24px}
+  .intro--scene .intro__name{font-size:48px;line-height:52px;margin:0 0 6px}
+  .intro--scene .intro__title{font-size:20px;line-height:28px;margin:0}
+  .intro--scene .intro__title span{display:inline;height:auto;margin:0 6px}
+  .intro--scene .intro__tag{font-size:18px;line-height:26px;margin:2px 0 18px}
+  .intro--scene .btns{gap:14px;flex-wrap:wrap}
+  .intro--scene .btns .btn{width:auto;min-width:120px;height:44px;padding:0 18px;font-size:15px}
+  .scene{height:min(62.5vw,90vh);height:min(62.5vw,90svh)}
+  .toolset{height:auto;min-height:0;padding:11vw 6.25vw 12vw}
+  .toolset .sub{margin-bottom:0}
+  .toolset__list{display:none}
+  .toolset__rows{display:block;list-style:none;margin:5vw 0 6vw;padding:0;border-bottom:1px solid rgba(255,255,255,.35)}
+  .toolset__rows li{border-top:1px solid rgba(255,255,255,.35)}
+  .toolrow{
+    display:flex;align-items:center;gap:14px;min-height:52px;padding:8px 5px 8px 0;
+    color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent;
+  }
+  .toolrow::after{   /* the arrow */
+    content:"";flex:none;width:9px;height:9px;margin-right:3px;
+    border:solid #fff;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);
+  }
+  .toolrow__text{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+  .toolrow strong{font-size:clamp(16px,4.3vw,22px);font-weight:700;line-height:1.4}
+  .toolrow span span{font-size:clamp(14px,3.6vw,19px);font-weight:300;line-height:1.4;color:#d2d2d2}
+  .toolrow:active{background:rgba(255,255,255,.14)}
+  .toolrow:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+  /* tools & ai page */
+  .tools__lead{font-size:4.7vw;line-height:7vw;margin-top:4vw}
+  .tools{gap:10vw;margin-top:9vw}
+  .tool__name{font-size:6.9vw;line-height:8.4vw}
+  .tool__parts dt{font-size:4.4vw;line-height:6vw}
+  .tool__parts dd{font-size:4.7vw;line-height:7vw}
+  .tool--flow{gap:4vw}
+  .tool--graph .tool__parts{display:block}
+  .graph{margin:7vw 0 0}
+  .graph__title{font-size:5.6vw;line-height:7vw;margin:0 0 4vw}
+  .graph__nodes{max-width:none}
+  .node{padding:4vw 4.5vw}
+  .node__head{font-size:4.9vw;line-height:6.6vw;margin:0 0 1vw}
+  .node__text{font-size:4.4vw;line-height:6.4vw}
+  .node__tip{font-size:4.4vw;line-height:6.6vw}
+  .branch{margin:7vw 0 0;padding:0 0 0 4vw}
+  .graph--stack .graph__nodes{max-width:520px}
+  .graph--stack .node__head{font-size:clamp(15px,4.2vw,20px)}
+  .graph--stack .node__text,.graph--stack .node__tip{font-size:clamp(14px,3.8vw,18px)}
+  .flow{flex-direction:column;gap:36px}
+  .flow__step{flex:none;padding:4vw 4.5vw}
+  .flow__step strong{font-size:4.9vw;line-height:6.6vw;margin:0 0 1vw}
+  .flow__step span{font-size:4.4vw;line-height:6.4vw}
+  .flow__step + .flow__step::before{top:-31px;left:50%;width:1px;height:24px}
+  .flow__step + .flow__step::after{top:-15px;left:50%;margin:0 0 0 -3.5px;transform:rotate(135deg)}
 
   /* project pages. Same 320px design: the video runs edge to edge, the
      title sits at the 20px gutter, Back is a centred 120x40. */
@@ -1010,9 +1416,14 @@ footer{
   }
 
   /* lighter artwork for phones: each element carries both sources */
-  .panel__bg,.proj__wash,.proj__banner,.page__wash,.about-page__portrait{
+  .panel__bg,.proj__wash,.proj__banner,.page__wash,.about-page__portrait,.intro__wash{
     background-image:var(--bg-m,var(--bg));
   }
+}
+
+/* smallest phones: the label goes under the name in all four rows */
+@media (max-width:345px){
+  .toolrow strong,.toolrow span span{flex:0 0 100%}
 }
 
 @media (max-width:640px){
@@ -1028,8 +1439,31 @@ footer{
 /* phone in landscape: a 100svh panel leaves no room, so let it breathe */
 @media (max-width:900px) and (orientation:landscape) and (max-height:520px){
   .panel,.panel--hero{min-height:auto;padding:88px 0 56px}
+  .intro--scene{padding:0}
+  .toolset{padding-left:6.25vw;padding-right:6.25vw}
   .menu__list{position:static;transform:none;padding-top:84px}
   .menu__list a{height:42px;font-size:15px}
   .menu__social{position:static;margin:22px 0 40px}
   .menu__inner{height:auto;min-height:100%;overflow-y:auto}
+}
+
+/* phones in portrait: the scene's opening screen, narrow enough (under 0.85)
+   for its phone layout. Must match the <source media> in build.py.
+   The scene is framed by its width, so 165vw always ends just below the panels
+   the core's lower wires plug into; short screens get a little less. */
+@media (max-width:600px) and (orientation:portrait){
+  .intro--scene .intro__copy{padding:9vw 6.25vw 8vw}
+  .intro--scene .intro__name{font-size:11.5vw;line-height:13vw;margin:0 0 2.5vw}
+  .intro--scene .intro__title{font-size:5.3vw;line-height:7.4vw;margin:0 0 2.5vw}
+  .intro--scene .intro__title span{display:block;height:0;margin:0}
+  .intro--scene .intro__tag{font-size:5vw;line-height:7vw;margin:0 0 6vw}
+  .intro--scene .btns{gap:3vw}
+  .intro--scene .btns .btn{min-width:31.25vw;height:10.9vw;padding:0 4vw;font-size:4.7vw}
+  .scene{height:min(165vw,max(92vh,125vw));height:min(165vw,max(92svh,125vw))}
+  .intro--scene .scene__keys{display:none}
+  .scene__more{display:block;position:relative;padding:20px 6.25vw 4px}
+  .scene__more .btn{width:100%;height:48px;box-sizing:border-box}
+  /* the menu icon steps aside while the scene's title passes under it */
+  .burger{transition:opacity .2s ease,visibility .2s}
+  .burger--away:not(:focus-visible){opacity:0;visibility:hidden}
 }

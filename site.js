@@ -27,6 +27,69 @@
     });
   }
 
+  // Home: the poster covers the 3D scene until it has really drawn. If the scene
+  // can't run (no WebGL 2, or it fails) the poster simply stays.
+  var scene = document.getElementById('scene');
+  if (scene) {
+    var win = scene.querySelector('iframe').contentWindow, tries = 0;
+    (function wait() {
+      var hero = null, failed = false;
+      try {
+        hero = win.__hero;
+        var err = win.document.getElementById('err');
+        failed = !!err && err.style.display === 'grid';
+      } catch (e) { failed = true; }
+      if (failed) return;
+      if (hero && hero.renderer.info.render.frame > 20) {
+        scene.classList.add('live');
+        var canvas = hero.renderer.domElement;
+        canvas.addEventListener('webglcontextlost', function () { scene.classList.remove('live'); });
+        canvas.addEventListener('webglcontextrestored', function () { scene.classList.add('live'); });
+        return;
+      }
+      setTimeout(wait, ++tries < 200 ? 100 : 1000);
+    })();
+  }
+
+  // The scene's three buttons, in a row under it. Where the CSS shows the row, the scene
+  // is told to hide its own set.
+  var keys = document.querySelector('.scene__keys');
+  if (keys) {
+    var view = document.querySelector('iframe[src*="hero3d"]');
+    var place = function () {
+      try {
+        view.contentWindow.document.documentElement.classList.toggle('bar-out',
+          getComputedStyle(keys).display !== 'none');
+        keys.classList.toggle('ready', !!view.contentWindow.__hero);
+      } catch (e) { /* scene not there: the row stays hidden */ }
+    };
+    view.addEventListener('load', place);
+    window.addEventListener('resize', place);
+    (function soon() {
+      place();
+      if (!keys.classList.contains('ready')) setTimeout(soon, 250);
+    })();
+    keys.addEventListener('click', function (e) {
+      var i = [].indexOf.call(keys.children, e.target);
+      var own = view.contentWindow.document.querySelectorAll('nav .act')[i];
+      if (own) own.click();
+    });
+  }
+
+  // Home, phones in portrait: hide the menu icon while the scene's title panel is
+  // under it. The panel sits at 4% to 34% of the scene's width from its top.
+  if (scene && burger) {
+    var portrait = window.matchMedia('(max-width:600px) and (orientation:portrait)');
+    var clearTitle = function () {
+      var s = scene.getBoundingClientRect(), b = burger.getBoundingClientRect();
+      burger.classList.toggle('burger--away', portrait.matches &&
+        b.bottom > s.top + s.width * 0.04 && b.top < s.top + s.width * 0.34);
+    };
+    window.addEventListener('scroll', clearTitle, { passive: true });
+    window.addEventListener('resize', clearTitle);
+    clearTitle();
+  }
+
   // Click-to-load Vimeo: keeps the page light and means a blocked embed
   // degrades to the "Watch on Vimeo" link rather than a dead grey box.
   var facade = document.querySelector('.facade');
@@ -107,17 +170,27 @@
   if (!panels.length) return;
 
   var dots = [].slice.call(document.querySelectorAll('.dots a'));
-  if (dots.length && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var id = en.target.id;
-        dots.forEach(function (d) {
-          d.classList.toggle('active', d.getAttribute('href') === '#' + id);
-        });
+  if (dots.length) {
+    // The current section is the last one whose top has passed 40% of the window.
+    var queued = false;
+    var mark = function () {
+      queued = false;
+      var line = window.innerHeight * 0.4;
+      var current = panels[0];
+      panels.forEach(function (p) {
+        if (p.getBoundingClientRect().top <= line) current = p;
       });
-    }, { threshold: 0.55 });
-    panels.forEach(function (p) { io.observe(p); });
+      dots.forEach(function (d) {
+        d.classList.toggle('active', d.getAttribute('href') === '#' + current.id);
+      });
+    };
+    var queue = function () {
+      if (!queued) { queued = true; requestAnimationFrame(mark); }
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', mark);
+    mark();
   }
 
 })();
