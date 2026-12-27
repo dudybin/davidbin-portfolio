@@ -7,7 +7,7 @@ HERE = pathlib.Path(__file__).parent
 MENU = (HERE / "_menu.html").read_text(encoding="utf-8")
 FOOTER = (HERE / "_footer.html").read_text(encoding="utf-8")
 
-ASSET_VER = "89"   # bump when style.css or site.js change, to beat caches
+ASSET_VER = "92"   # bump when style.css or site.js change, to beat caches
 
 # The Tools & AI page: "live" shows it, "off" removes the page, its menu item
 # and its home section.
@@ -662,7 +662,7 @@ GALLERIES = [
             ("assets/pages/un2.jpg", "Butterflies AR", "yt:hu5f1qUypMU",
              "Point-cloud AR with virtual butterflies. I made it all in Unity."),
             ("assets/pages/un3.jpg", "Drone AR flight", "yt:kCsdNVtXLe8",
-             "Fly a virtual drone with on-screen buttons. Point-cloud AR."),
+             "Fly a virtual drone with <span class=\"nb\">on-screen</span> buttons. Point-cloud AR."),
             ("assets/pages/un4.jpg", "State machine", "yt:JzNqLDqmxFU",
              "A dog you control. I made the model, rig, animations and logic."),
             ("assets/pages/un5.jpg", "Walmart AR", "yt:jwTDw3qDkQ4",

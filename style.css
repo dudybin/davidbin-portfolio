@@ -841,6 +841,11 @@ a{color:inherit;text-decoration:none}
   max-width:46ch;
   text-wrap:balance;            /* no single word left on the second row */
 }
+/* desktop with a mouse: the whole tile width, one row when it fits; no break inside "on-screen" */
+@media (hover:hover) and (pointer:fine){
+  .tile__text{max-width:none}
+  .tile__text .nb{white-space:nowrap}
+}
 
 .tile__open{
   display:block;
