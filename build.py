@@ -7,7 +7,7 @@ HERE = pathlib.Path(__file__).parent
 MENU = (HERE / "_menu.html").read_text(encoding="utf-8")
 FOOTER = (HERE / "_footer.html").read_text(encoding="utf-8")
 
-ASSET_VER = "93"   # bump when style.css or site.js change, to beat caches
+ASSET_VER = "95"   # bump when style.css or site.js change, to beat caches
 
 # The Tools & AI page: "live" shows it, "off" removes the page, its menu item
 # and its home section.
@@ -103,11 +103,15 @@ def build_index():
 
     if HERO == "scene":
         # phones in portrait get the scene's opening screen only (#teaser: after the # so that both
-        # pages share one cached file)
+        # pages share one cached file). A mouse gets the scene's wider resting view, so its own pictures
+        # (poster-desk*), chosen by the same condition as in the scene
         cls, visual = "panel intro intro--scene", f"""  <div class="scene" id="scene" data-ahead="assets/hero3d/poster-full.webp?v={ASSET_VER} assets/hero3d/strip-1.webp?v={ASSET_VER} assets/hero3d/strip-2.webp?v={ASSET_VER}">
     <iframe data-src="assets/hero3d/index.html?v={ASSET_VER}#teaser" title="Interactive 3D console: a neural core wired to code, node graph and live terrain panels"></iframe>
     <picture>
       <source media="(max-width:600px) and (orientation:portrait)" srcset="assets/hero3d/poster-phone.webp?v={ASSET_VER}">
+      <source media="(hover:hover) and (pointer:fine) and (max-width:900px) and (max-aspect-ratio:36/25), (hover:hover) and (pointer:fine) and (max-aspect-ratio:11/10)" srcset="assets/hero3d/poster-desk-mid.webp?v={ASSET_VER}">
+      <source media="(hover:hover) and (pointer:fine) and (min-width:901px) and (min-resolution:1.5dppx)" srcset="assets/hero3d/poster-desk-2x.webp?v={ASSET_VER}">
+      <source media="(hover:hover) and (pointer:fine)" srcset="assets/hero3d/poster-desk.webp?v={ASSET_VER}">
       <source media="(max-width:900px) and (max-aspect-ratio:36/25), (max-aspect-ratio:11/10)" srcset="assets/hero3d/poster-mid.webp?v={ASSET_VER}">
       <source media="(min-width:901px) and (min-resolution:1.5dppx)" srcset="assets/hero3d/poster-wide-2x.webp?v={ASSET_VER}">
       <img src="assets/hero3d/poster-wide.webp?v={ASSET_VER}" width="2736" height="760" alt="" fetchpriority="high">
@@ -197,6 +201,9 @@ SCENE_PAGE = f"""<!DOCTYPE html>
     <picture>
       <source media="(max-aspect-ratio:3/5)" srcset="assets/hero3d/poster-full.webp?v={ASSET_VER}">
       <source media="(max-aspect-ratio:17/20)" srcset="assets/hero3d/poster-tablet.webp?v={ASSET_VER}">
+      <source media="(hover:hover) and (pointer:fine) and (max-aspect-ratio:3/2)" srcset="assets/hero3d/poster-desk-mid.webp?v={ASSET_VER}">
+      <source media="(hover:hover) and (pointer:fine) and (min-width:901px) and (min-resolution:1.5dppx)" srcset="assets/hero3d/poster-desk-2x.webp?v={ASSET_VER}">
+      <source media="(hover:hover) and (pointer:fine)" srcset="assets/hero3d/poster-desk.webp?v={ASSET_VER}">
       <source media="(max-aspect-ratio:3/2)" srcset="assets/hero3d/poster-mid.webp?v={ASSET_VER}">
       <source media="(min-width:901px) and (min-resolution:1.5dppx)" srcset="assets/hero3d/poster-wide-2x.webp?v={ASSET_VER}">
       <img src="assets/hero3d/poster-wide.webp?v={ASSET_VER}" width="2736" height="760" alt="" fetchpriority="high">
