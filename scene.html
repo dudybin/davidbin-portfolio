@@ -8,17 +8,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=75">
+<link rel="stylesheet" href="style.css?v=87">
 </head>
 <body class="scenepage">
 <header><a href="index.html"><span aria-hidden="true">&larr;</span> Back to site</a></header>
 <h1 class="scenepage__h1">3D scene</h1>
-<iframe src="assets/hero3d/index.html?v=75" title="Interactive 3D console: a neural core wired to code, node graph and live terrain panels"></iframe>
+<div class="scene" id="scene" data-strips="assets/hero3d/strip-1.webp?v=87 assets/hero3d/strip-2.webp?v=87">
+    <iframe data-src="assets/hero3d/index.html?v=87" title="Interactive 3D console: a neural core wired to code, node graph and live terrain panels"></iframe>
+    <picture>
+      <source media="(max-aspect-ratio:3/5)" srcset="assets/hero3d/poster-full.webp?v=87">
+      <source media="(max-aspect-ratio:17/20)" srcset="assets/hero3d/poster-tablet.webp?v=87">
+      <source media="(max-aspect-ratio:3/2)" srcset="assets/hero3d/poster-mid.webp?v=87">
+      <source media="(min-width:901px) and (min-resolution:1.5dppx)" srcset="assets/hero3d/poster-wide-2x.webp?v=87">
+      <img src="assets/hero3d/poster-wide.webp?v=87" width="2736" height="760" alt="" fetchpriority="high">
+    </picture>
+    <div class="scene__load" role="status" data-text="Loading live 3D scene"><span></span><i></i></div>
+    <p class="scene__note">This is a still picture. The live 3D scene can’t run in this browser.</p>
+    <noscript><p class="scene__note scene__note--on">This is a still picture. The live 3D scene can’t run in this browser.</p></noscript>
+</div>
   <div class="scene__keys" role="group" aria-label="3D scene controls">
     <button type="button">New terrain</button>
     <button type="button">Wireframe</button>
     <button type="button">Pulse core</button>
   </div>
-<script src="site.js?v=75"></script>
+<script src="site.js?v=87"></script>
 </body>
 </html>

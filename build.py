@@ -7,7 +7,7 @@ HERE = pathlib.Path(__file__).parent
 MENU = (HERE / "_menu.html").read_text(encoding="utf-8")
 FOOTER = (HERE / "_footer.html").read_text(encoding="utf-8")
 
-ASSET_VER = "75"   # bump when style.css or site.js change, to beat caches
+ASSET_VER = "87"   # bump when style.css or site.js change, to beat caches
 
 # The Tools & AI page: "live" shows it, "off" removes the page, its menu item
 # and its home section.
@@ -73,7 +73,9 @@ PANELS = [
 ]
 
 # The scene's own three buttons, in a centred row under it (they would cover panels inside it).
-# site.js passes each click on by position, so keep the scene's order.
+# The posters show the exact frame the scene starts on, one per shape of its box
+# (_handoff/hero3d/make_posters.py).
+# site.js starts the scene (the iframe has data-src, not src) and passes each click on by position, so keep the scene's order.
 SCENE_KEYS = """  <div class="scene__keys" role="group" aria-label="3D scene controls">
     <button type="button">New terrain</button>
     <button type="button">Wireframe</button>
@@ -100,13 +102,17 @@ def build_index():
     dots = "\n".join(f'    <li><a href="#{i}" aria-label="{label}"></a></li>' for i, label in ids)
 
     if HERO == "scene":
-        # phones in portrait get the scene's opening screen only (?teaser)
-        cls, visual = "panel intro intro--scene", f"""  <div class="scene" id="scene">
-    <iframe src="assets/hero3d/index.html?teaser&amp;v={ASSET_VER}" title="Interactive 3D console: a neural core wired to code, node graph and live terrain panels"></iframe>
+        # phones in portrait get the scene's opening screen only (#teaser: after the # so that both
+        # pages share one cached file)
+        cls, visual = "panel intro intro--scene", f"""  <div class="scene" id="scene" data-ahead="assets/hero3d/poster-full.webp?v={ASSET_VER} assets/hero3d/strip-1.webp?v={ASSET_VER} assets/hero3d/strip-2.webp?v={ASSET_VER}">
+    <iframe data-src="assets/hero3d/index.html?v={ASSET_VER}#teaser" title="Interactive 3D console: a neural core wired to code, node graph and live terrain panels"></iframe>
     <picture>
       <source media="(max-width:600px) and (orientation:portrait)" srcset="assets/hero3d/poster-phone.webp?v={ASSET_VER}">
-      <img src="assets/hero3d/poster-wide.webp?v={ASSET_VER}" width="2160" height="900" alt="" fetchpriority="high">
+      <source media="(max-width:900px) and (max-aspect-ratio:36/25), (max-aspect-ratio:11/10)" srcset="assets/hero3d/poster-mid.webp?v={ASSET_VER}">
+      <source media="(min-width:901px) and (min-resolution:1.5dppx)" srcset="assets/hero3d/poster-wide-2x.webp?v={ASSET_VER}">
+      <img src="assets/hero3d/poster-wide.webp?v={ASSET_VER}" width="2736" height="760" alt="" fetchpriority="high">
     </picture>
+    <div class="scene__rail"><div class="scene__load" role="status" data-text="Loading 3D scene"><span></span><i></i></div></div>
   </div>
 {SCENE_KEYS}  <div class="scene__more"><a class="btn" href="scene.html">Open full scene</a></div>"""
     else:
@@ -169,6 +175,9 @@ def build_index():
     )
 
 
+# shown on scene.html, over the poster, only where the live scene can't run
+SCENE_NOTE = "This is a still picture. The live 3D scene can’t run in this browser."
+
 # The whole scene on its own page. The link back sits above the scene, never on it.
 SCENE_PAGE = f"""<!DOCTYPE html>
 <html lang="en">
@@ -183,7 +192,19 @@ SCENE_PAGE = f"""<!DOCTYPE html>
 <body class="scenepage">
 <header><a href="index.html"><span aria-hidden="true">&larr;</span> Back to site</a></header>
 <h1 class="scenepage__h1">3D scene</h1>
-<iframe src="assets/hero3d/index.html?v={ASSET_VER}" title="Interactive 3D console: a neural core wired to code, node graph and live terrain panels"></iframe>
+<div class="scene" id="scene" data-strips="assets/hero3d/strip-1.webp?v={ASSET_VER} assets/hero3d/strip-2.webp?v={ASSET_VER}">
+    <iframe data-src="assets/hero3d/index.html?v={ASSET_VER}" title="Interactive 3D console: a neural core wired to code, node graph and live terrain panels"></iframe>
+    <picture>
+      <source media="(max-aspect-ratio:3/5)" srcset="assets/hero3d/poster-full.webp?v={ASSET_VER}">
+      <source media="(max-aspect-ratio:17/20)" srcset="assets/hero3d/poster-tablet.webp?v={ASSET_VER}">
+      <source media="(max-aspect-ratio:3/2)" srcset="assets/hero3d/poster-mid.webp?v={ASSET_VER}">
+      <source media="(min-width:901px) and (min-resolution:1.5dppx)" srcset="assets/hero3d/poster-wide-2x.webp?v={ASSET_VER}">
+      <img src="assets/hero3d/poster-wide.webp?v={ASSET_VER}" width="2736" height="760" alt="" fetchpriority="high">
+    </picture>
+    <div class="scene__load" role="status" data-text="Loading live 3D scene"><span></span><i></i></div>
+    <p class="scene__note">{SCENE_NOTE}</p>
+    <noscript><p class="scene__note scene__note--on">{SCENE_NOTE}</p></noscript>
+</div>
 {SCENE_KEYS}<script src="site.js?v={ASSET_VER}"></script>
 </body>
 </html>
@@ -276,15 +297,15 @@ TOOLS = [
          ]),
     dict(name="Image-to-3D workflow",
          row=("Image-to-3D", "ComfyUI + Blender"),
-         short="ComfyUI and Blender workflow for mobile-ready assets.",
+         short="Proof of concept: a ComfyUI and Blender workflow for 3D assets.",
          problem="Building a 3D model from scratch took a modeler a lot of time, first for the "
                  "shape and then for the textures.",
          changed="In our tests, the whole process was much shorter, even with the 3D artist’s "
                  "work included.",
-         built_label="What I did",
-         built="Set up a proof of concept in ComfyUI: an open-weight AI model turns an image into "
-               "a textured 3D model. A 3D artist then rebuilds it as a lighter model in Blender "
-               "and moves the textures onto it, so it can run on mobile.",
+         built="Designed and built an image-to-3D workflow (proof of concept) in ComfyUI and "
+               "Blender. An open-weight AI model turns an image into a textured 3D model. A 3D "
+               "artist then followed my Blender process to rebuild it as a lighter model and "
+               "transfer the textures, so it can run on mobile.",
          graph=True,
          flow=[
              dict(step="Image", text="One picture to start",
@@ -295,7 +316,7 @@ TOOLS = [
                   info="An open-weight AI model, running in ComfyUI, creates the 3D shape and its textures."),
              dict(step="Clean", text="Simplify and export",
                   info="The model is cleaned, its polygon count is reduced, and it is exported as a GLB file."),
-             dict(step="Blender", text="Rebuilt by a 3D artist",
+             dict(step="Blender", text="3D artist follows my process",
                   info="A 3D artist rebuilds the shape with fewer, cleaner polygons and projects the textures onto it."),
              dict(step="Asset", text="Prepared for mobile",
                   info="A lighter model, prepared for mobile."),
@@ -404,7 +425,7 @@ def build_tools():
         kind = "graph" if t.get("graph") else "flow" if t.get("flow") else "plain"
         parts = "\n".join(
             f"        <dt>{label}</dt>\n        <dd>{t[key]}</dd>"
-            for label, key in (("Problem", "problem"), (t.get("built_label", "What I built"), "built"), ("What changed", "changed"))
+            for label, key in (("Problem", "problem"), ("What I built", "built"), ("What changed", "changed"))
             if t[key])
         items.append(f"""      <li class="tool tool--{kind}">
         <div class="tool__text">
@@ -604,6 +625,8 @@ print("built: index.html + " + ", ".join(p["file"] for p in PROJECTS))
 # text pages reached from the menu. All share one full-bleed background
 # (projects_we_BG) with a 60px light title at x=86 / y=131, then a grid.
 
+# A tile is (picture, name, video) plus an optional fourth value: one or two short lines
+# under the name (what it is, what David did, tools). Left out, nothing is shown.
 GALLERIES = [
     dict(
         file="post-production.html",
@@ -634,12 +657,18 @@ GALLERIES = [
         cols=3, tile=(533, 300), gap=(20, 90),
         # every Unity tile opens a YouTube video
         items=[
-            ("assets/pages/un1.jpg", "Reel AR", "yt:1E8qq7zrl3g"),
-            ("assets/pages/un2.jpg", "Butterflies AR", "yt:hu5f1qUypMU"),
-            ("assets/pages/un3.jpg", "Drone AR flight", "yt:kCsdNVtXLe8"),
-            ("assets/pages/un4.jpg", "States machine", "yt:JzNqLDqmxFU"),
-            ("assets/pages/un5.jpg", "Walmart AR", "yt:jwTDw3qDkQ4"),
-            ("assets/pages/un6.jpg", "Game Platform", "yt:LI9PAQDbXns"),
+            ("assets/pages/un1.jpg", "Reel AR", "yt:1E8qq7zrl3g",
+             "An experiment: my showreel, shown with AR markers. Made in Unity."),
+            ("assets/pages/un2.jpg", "Butterflies AR", "yt:hu5f1qUypMU",
+             "Point-cloud AR with virtual butterflies. I made it all in Unity."),
+            ("assets/pages/un3.jpg", "Drone AR flight", "yt:kCsdNVtXLe8",
+             "Fly a virtual drone with on-screen buttons. Point-cloud AR."),
+            ("assets/pages/un4.jpg", "State machine", "yt:JzNqLDqmxFU",
+             "A dog you control. I made the model, rig, animations and logic."),
+            ("assets/pages/un5.jpg", "Walmart AR", "yt:jwTDw3qDkQ4",
+             "Kids' AR app. I integrated the models and fitted them to the cart."),
+            ("assets/pages/un6.jpg", "Game Platform", "yt:LI9PAQDbXns",
+             "A 2D mobile platform game with touch controls. Built in Unity."),
         ],
     ),
     dict(
@@ -650,12 +679,18 @@ GALLERIES = [
         cols=3, tile=(533, 300), gap=(20, 90),
         # two tiles hold YouTube videos; the rest enlarge their animation
         items=[
-            ("assets/pages/vp1.mp4", "Dynamic Graphs Blue Print", "media"),
-            ("assets/pages/vp2.mp4", "Aximmtery\\Unreal", "media"),
-            ("assets/pages/vp3.mp4", "Multi-Virtual cameras output for VP", "media"),
-            ("assets/pages/vp5.jpg", "Pilot ONE", "yt:wePkh3OXigs"),
-            ("assets/pages/vp4.mp4", "Shooting day", "media"),
-            ("assets/pages/vp6.jpg", "Amdocs session CEO", "yt:3mklm2gUIHE"),
+            ("assets/pages/vp1.mp4", "Dynamic Graphs Blueprint", "media",
+             "Real-time 3D graphs for Israel's elections. All built in Unreal."),
+            ("assets/pages/vp2.mp4", "Aximmetry + Unreal", "media",
+             "Virtual studio for live TriCaster work. Built in Unreal + Aximmetry."),
+            ("assets/pages/vp3.mp4", "Multi-camera output for virtual production", "media",
+             "Split screens for live TV news, one Unreal camera per screen."),
+            ("assets/pages/vp5.jpg", "Pilot ONE", "yt:wePkh3OXigs",
+             "Sports TV show pilot, with a Blueprint that swaps 3D logos."),
+            ("assets/pages/vp4.mp4", "Shooting day", "media",
+             "Commercial shot on green screen, with Unreal and Aximmetry."),
+            ("assets/pages/vp6.jpg", "Amdocs session CEO", "yt:3mklm2gUIHE",
+             "Internal marketing videos. I did the Unreal and Aximmetry work."),
         ],
     ),
 ]
@@ -664,7 +699,7 @@ GALLERIES = [
 
 def build_gallery(g):
     tiles = []
-    for src, caption, kind in g["items"]:
+    for src, caption, kind, *text in g["items"]:
         if src.endswith(".mp4"):
             media = (f'<video src="{src}" autoplay loop muted playsinline '
                      f'preload="metadata"></video>')
@@ -685,8 +720,9 @@ def build_gallery(g):
         tiles.append(
             f'      <li class="tile">\n'
             f'        {media}\n'
-            f'        <p class="tile__cap">{caption}</p>\n'
-            f'      </li>'
+            f'        <p class="tile__cap{" tile__cap--bold" if text and text[0] else ""}">{caption}</p>\n'
+            + (f'        <p class="tile__text">{text[0]}</p>\n' if text and text[0] else "")
+            + '      </li>'
         )
     w, h = g["tile"]
     cg, rg = g["gap"]
@@ -713,12 +749,23 @@ ABOUT = """<main class="about-page">
   <div class="about-page__portrait" style="--bg:url('assets/pages/about.jpg?v={ASSET_VER}');--bg-m:url('assets/m/about.jpg?v={ASSET_VER}')"></div>
   <div class="about-page__body">
     <h1 class="page__title">ABOUT ME</h1>
-    <p class="about-page__text">Hi my name is David and I am a Technical Artist.</p>
-    <p class="about-page__text">I work with 2D and 3D software's for Realtime engines
-    like Unity and Unreal to produce emissive content or interactive experience.</p>
+    <p class="about-page__text">Hi, I'm David, a Technical Artist who builds tools and AI workflows for artists, animators and content teams. I work hands-on with Unity and Unreal across mobile games, virtual production, AR and architectural visualization, with a background in 3D, animation and motion design.</p>
     <a class="about-page__cv"
        href="assets/pages/David_Bin_CV.pdf?v={ASSET_VER}"
        download="David_Bin_CV.pdf">Download CV</a>
+  </div>
+</main>"""
+
+# The private work itself is on a separate, password-protected site.
+MOBILE_GAMES = """<main class="page">
+  <div class="page__wash" style="--bg:url('assets/pages/pages-bg.jpg');--bg-m:url('assets/m/pages-bg.jpg')"></div>
+  <div class="page__body">
+    <h1 class="page__title">MOBILE GAMES</h1>
+    <p class="private__text">This work is private. Access is available on request.</p>
+    <div class="private__links">
+      <a class="btn btn--solid" href="contact.html">Request access</a>
+      <a class="private__login" href="https://davidbin-private.pages.dev">I have access: log in</a>
+    </div>
   </div>
 </main>"""
 
@@ -747,9 +794,10 @@ CONTACT = """<main class="contact-page">
 
 for g in GALLERIES:
     (HERE / g["file"]).write_text(build_gallery(g), encoding="utf-8", newline="\n")
-(HERE / "about.html").write_text(shell("ABOUT | David Bin", ABOUT.replace("{ASSET_VER}", ASSET_VER), "About David Bin, Technical Artist."), encoding="utf-8", newline="\n")
+(HERE / "about.html").write_text(shell("ABOUT | David Bin", ABOUT.replace("{ASSET_VER}", ASSET_VER), "David Bin, a Technical Artist who builds tools and AI workflows for artists, animators and content teams."), encoding="utf-8", newline="\n")
 (HERE / "contact.html").write_text(shell("CONTACT | David Bin", CONTACT.replace("{ASSET_VER}", ASSET_VER), "Get in touch with David Bin."), encoding="utf-8", newline="\n")
-print("built: " + ", ".join([g["file"] for g in GALLERIES] + ["about.html", "contact.html"]))
+(HERE / "mobile-games.html").write_text(shell("MOBILE GAMES | David Bin", MOBILE_GAMES, "Mobile games work by David Bin. This work is private. Access is available on request."), encoding="utf-8", newline="\n")
+print("built: " + ", ".join([g["file"] for g in GALLERIES] + ["about.html", "contact.html", "mobile-games.html"]))
 
 # the full scene's page exists only while the opening uses the scene
 if HERO == "scene":

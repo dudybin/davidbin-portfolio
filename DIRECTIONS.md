@@ -47,7 +47,7 @@ Complete and deployed. Eleven pages, all measured against the original:
 `wixstatic.com` or `filesusr.com`. Remaining third parties are only: Vimeo and
 YouTube (embedded videos), Google Fonts, FormSubmit (contact form).
 
-The menu also has a **MOBILE GAMES** item linking out to
+The menu's **MOBILE GAMES** item opens `mobile-games.html`, which links out to
 `https://davidbin-private.pages.dev` — a separate, password-gated Cloudflare
 Pages site that is not part of this repo.
 
