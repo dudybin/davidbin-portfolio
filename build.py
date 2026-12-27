@@ -7,7 +7,7 @@ HERE = pathlib.Path(__file__).parent
 MENU = (HERE / "_menu.html").read_text(encoding="utf-8")
 FOOTER = (HERE / "_footer.html").read_text(encoding="utf-8")
 
-ASSET_VER = "73"   # bump when style.css or site.js change, to beat caches
+ASSET_VER = "74"   # bump when style.css or site.js change, to beat caches
 
 # The Tools & AI page: "live" shows it, "off" removes the page, its menu item
 # and its home section.
@@ -17,7 +17,7 @@ TOOLS_AI = "live"
 HERO = "scene"
 
 MENU = MENU.replace("{TOOLS_ITEM}", "" if TOOLS_AI == "off" else
-    '        <li><a href="tools-ai.html" data-page="tools-ai">TOOLS &amp; AI</a></li>\n')
+    '        <li><a href="tools-ai.html" data-page="tools-ai">AI-FIRST TOOLS</a></li>\n')
 
 CV = f"assets/pages/David_Bin_CV.pdf?v={ASSET_VER}"
 
@@ -95,7 +95,7 @@ def _buttons(buttons):
 def build_index():
     ids = [("intro", "Intro")]
     if TOOLS_AI != "off":
-        ids.append(("tools", "Tools &amp; AI"))
+        ids.append(("tools", "AI-First Tools"))
     ids += [(p["id"], p["kicker"]) for p in PANELS]
     dots = "\n".join(f'    <li><a href="#{i}" aria-label="{label}"></a></li>' for i, label in ids)
 
@@ -134,7 +134,7 @@ def build_index():
             f'      <li><a class="toolrow" href="tools-ai.html#{slug(t)}"><span class="toolrow__text">'
             f'<strong>{t["row"][0]}</strong> <span>{t["row"][1]}</span></span></a></li>' for t in TOOLS)
         sections.append(f"""<section class="panel toolset" id="tools">
-  <h2 class="kicker">Tools &amp; AI</h2>
+  <h2 class="kicker">AI-First Tools</h2>
   <p class="sub">Tools and AI workflows for creative teams</p>
   <ul class="toolset__list">
 {cards}
@@ -417,7 +417,7 @@ def build_tools():
     body = f"""<main class="page">
   <div class="page__wash" style="--bg:url('assets/pages/pages-bg.jpg');--bg-m:url('assets/m/pages-bg.jpg')"></div>
   <div class="page__body">
-    <h1 class="page__title">TOOLS &amp; AI</h1>
+    <h1 class="page__title">AI-FIRST TOOLS</h1>
     <p class="tools__lead">Built at Playtika.</p>
     <ul class="tools">
 {chr(10).join(items)}
@@ -426,7 +426,7 @@ def build_tools():
   </div>
 </main>
 <script src="graph.js?v={ASSET_VER}" defer></script>"""
-    return shell("Tools &amp; AI | David Bin", body,
+    return shell("AI-First Tools | David Bin", body,
                  "Unity tools and AI workflows built by David Bin, AI-First Senior Technical Artist.")
 
 
