@@ -131,6 +131,11 @@ a{color:inherit;text-decoration:none}
 .menu__list a:hover,.menu__list a:focus-visible{color:#fff}
 .menu__list a[aria-current="page"]{background:#ede9e1;color:#444}
 
+/* the row is 941px wide: closer items keep the first and last on screen */
+@media (min-width:901px) and (max-width:1020px){
+  .menu__list a{padding:0 calc((100vw - 733px) / 16)}
+}
+
 .menu__social{
   position:absolute;
   top:466px;left:0;right:0;
@@ -1000,15 +1005,23 @@ a{color:inherit;text-decoration:none}
 
 
 /* ---------- footer ---------- */
-/* Measured: white, 306px tall, columns starting at x=89 / 486 / 960,
+/* Same wash as the home page's top strip, white text. 306px tall, columns starting at x=89 / 486 / 960,
    60px of padding above the first row. */
 
 footer{
-  background:#fff;
-  color:#000;
+  position:relative;overflow:hidden;
+  background:#000;
+  color:#fff;
   padding:54px 0 96px 89px;
   font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
+footer::before{
+  content:"";position:absolute;inset:0;
+  background:url(assets/pages/pages-bg.jpg) center/cover;
+  opacity:.14;
+}
+footer > *{position:relative}
+footer a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .foot-grid{
   display:grid;
   grid-template-columns:397px 474px 1fr;
@@ -1018,7 +1031,7 @@ footer{
   font-size:18px;
   font-weight:700;
   line-height:23.4px;
-  color:#605e5e;
+  color:#fff;
   max-width:273px;
 }
 .foot-grid h2{
@@ -1028,14 +1041,14 @@ footer{
   line-height:25.2px;
   letter-spacing:normal;
   text-transform:none;
-  color:#000;
+  color:#fff;
 }
 .foot-grid p{
   margin:0 0 1px;
   font-size:18px;
   font-weight:700;
   line-height:23.4px;
-  color:#000;
+  color:#fff;
 }
 .foot-grid a:hover{text-decoration:underline}
 
@@ -1043,7 +1056,7 @@ footer{
 .social a{
   display:grid;place-items:center;
   width:28px;height:28px;
-  color:#000;
+  color:#fff;
   transition:opacity .2s ease;
 }
 .social a:hover{opacity:.65}
@@ -1054,7 +1067,7 @@ footer{
   font-size:15px;
   font-weight:700;
   line-height:21px;
-  color:#605e5e;
+  color:#fff;
 }
 
 
@@ -1349,15 +1362,15 @@ footer{
 
   /* footer.
      The original's mobile footer is a different composition from desktop:
-     the intro paragraph is dropped entirely, the copyright comes first on
-     white, and CONTACT / SOCIAL sit together in a full-bleed grey band.
+     the intro paragraph is dropped entirely, the copyright comes first,
+     and CONTACT / SOCIAL sit together below it.
      Measured at the 320 design width. */
   footer{
     display:flex;
     flex-direction:column;
-    background:#fff;
     padding:7.2vw 0 0;          /* copyright 23px down */
   }
+  footer::before{background-image:url(assets/m/pages-bg.jpg)}
   .copyright{
     order:-1;
     margin:0 0 6.56vw;
@@ -1365,11 +1378,9 @@ footer{
     font-size:4.7vw;            /* 15/320 */
     line-height:5.6vw;          /* box 18 */
     font-weight:700;
-    color:#605e5e;
   }
   .foot-grid{
     display:block;
-    background:rgba(173,173,172,.3);
     padding:6.9vw var(--gutter) 6.25vw;
     gap:0;
   }
@@ -1379,14 +1390,12 @@ footer{
     font-size:5.6vw;            /* 18/320 */
     line-height:6.56vw;         /* box 21 */
     font-weight:700;
-    color:#2f2e2e;
     margin:0 0 4.06vw;
   }
   .foot-grid p{
     font-size:5.3vw;            /* 17/320 */
     line-height:6.25vw;         /* box 20 */
     font-weight:700;
-    color:#2f2e2e;
     margin:0 0 .6vw;
   }
   .foot-grid a[href^="mailto"]{display:inline;padding:0}
@@ -1398,7 +1407,6 @@ footer{
     width:6.9vw;height:6.9vw;   /* 22/320 */
     min-width:0;min-height:0;
     margin:0;
-    color:#2f2e2e;
   }
   /* keep a finger-sized hit area without changing the drawn size */
   .social a::after{
@@ -1441,10 +1449,12 @@ footer{
   .panel,.panel--hero{min-height:auto;padding:88px 0 56px}
   .intro--scene{padding:0}
   .toolset{padding-left:6.25vw;padding-right:6.25vw}
-  .menu__list{position:static;transform:none;padding-top:84px}
+  /* the list starts below the top bar and the whole sheet scrolls */
+  .menu{overflow-y:auto}
+  .menu__list{position:static;transform:none;padding-top:calc(max(15.6vw,54px) + env(safe-area-inset-top) + 8px)}
   .menu__list a{height:42px;font-size:15px}
   .menu__social{position:static;margin:22px 0 40px}
-  .menu__inner{height:auto;min-height:100%;overflow-y:auto}
+  .menu__inner{height:auto;min-height:100%}
 }
 
 /* phones in portrait: the scene's opening screen, narrow enough (under 0.85)
