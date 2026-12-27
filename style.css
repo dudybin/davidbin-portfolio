@@ -1548,6 +1548,11 @@ footer a:focus-visible{outline:2px solid #fff;outline-offset:3px}
     content:"";position:absolute;left:0;right:0;bottom:-1px;height:20.6vw;z-index:2;pointer-events:none;
     background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.1) 20%,rgba(0,0,0,.32) 42%,rgba(0,0,0,.62) 64%,rgba(0,0,0,.87) 84%,#000 95%);
   }
+  /* the same at the top, shorter: it ends just above the scene's title box */
+  .intro--scene .scene::before{
+    content:"";position:absolute;left:0;right:0;top:-1px;height:5.6vw;z-index:2;pointer-events:none;
+    background:linear-gradient(to top,rgba(0,0,0,0),rgba(0,0,0,.1) 20%,rgba(0,0,0,.32) 42%,rgba(0,0,0,.62) 64%,rgba(0,0,0,.87) 84%,#000 95%);
+  }
   .intro--scene .scene__keys{display:none}
   .scene__rail{bottom:22vw}
   /* the button sits midway between the scene and the next heading */

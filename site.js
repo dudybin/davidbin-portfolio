@@ -323,14 +323,15 @@
         // The browser shows nothing of the scene while an opaque picture covers it, and then
         // needs a moment: without this the dark page shows through in the middle of the fade.
         if (!warm && (hero || !isHome)) { warm = Date.now(); scene.classList.add('warm'); }
-        if (hero && !isHome && hero.frames > 1) {
+        // shown: frames the graphics card has really finished, not just been given
+        if (hero && !isHome && hero.shown > 1) {
           if (!ready) ready = Date.now();
           // let a swipe finish first, but not for ever
           if (strips && strips.busy() && Date.now() - ready < 600) { setTimeout(wait, 30); return; }
-          if (strips && !joined) { joined = hero.frames; strips.join(frame, hero); }
+          if (strips && !joined) { joined = hero.shown; strips.join(frame, hero); }
         }
-        if (hero && (isHome ? Date.now() - warm > 900 && hero.renderer.info.render.frame > 40
-          : hero.frames > 1 && (!strips || hero.frames > joined + 2))) {
+        if (hero && (isHome ? Date.now() - warm > 900 && hero.shown > 1
+          : hero.shown > 1 && (!strips || hero.shown > joined + 1))) {
           var ink = { n: 0, all: 0 }, texts = canvases(hero);
           try { ink = inked(texts); } catch (e) { /* can't be read here: no text check */ }
           // wiped while it was being built (once only: never loop on this test)
